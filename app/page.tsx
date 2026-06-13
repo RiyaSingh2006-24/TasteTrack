@@ -156,7 +156,7 @@ export default function Home() {
       <section className="relative px-4 pb-16 pt-24 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.03fr_0.97fr]">
           <motion.div
-            initial="hidden"
+            initial={false}
             animate="show"
             variants={fadeUp}
             transition={{ duration: 0.65 }}
@@ -212,7 +212,7 @@ export default function Home() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.1 }}
             className="relative"
@@ -426,7 +426,7 @@ function RestaurantCard({
 }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 26 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
@@ -504,7 +504,7 @@ function RestaurantSkeleton() {
 function UserDashboard({ favoriteCount }: { favoriteCount: number }) {
   return (
     <motion.section
-      initial="hidden"
+      initial={false}
       whileInView="show"
       viewport={{ once: true }}
       variants={fadeUp}
@@ -561,7 +561,7 @@ function UserDashboard({ favoriteCount }: { favoriteCount: number }) {
 function AdminDashboard() {
   return (
     <motion.section
-      initial="hidden"
+      initial={false}
       whileInView="show"
       viewport={{ once: true }}
       variants={fadeUp}
@@ -595,7 +595,7 @@ function AdminDashboard() {
           {chart.map((height, index) => (
             <motion.div
               key={height}
-              initial={{ height: 0 }}
+              initial={false}
               whileInView={{ height: `${height}%` }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: index * 0.05 }}

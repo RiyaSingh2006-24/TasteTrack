@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
   BarChart3,
-  CalendarCheck,
   ChevronRight,
   Clock3,
   Command,
@@ -13,13 +12,16 @@ import {
   LayoutDashboard,
   MapPin,
   Moon,
+  PackageCheck,
   Search,
   ShieldCheck,
+  ShoppingBag,
   SlidersHorizontal,
   Sparkles,
   Star,
   Sun,
   TrendingUp,
+  Truck,
   UsersRound,
   WalletCards
 } from "lucide-react";
@@ -30,85 +32,91 @@ type Restaurant = {
   cuisine: string;
   city: string;
   rating: number;
-  reviews: string;
   price: string;
-  wait: string;
-  tables: number;
+  delivery: string;
+  dishes: number;
   image: string;
   accent: string;
   tags: string[];
+  signature: string;
 };
 
 const restaurants: Restaurant[] = [
   {
     id: 1,
-    name: "Aurum Table",
-    cuisine: "Modern Indian",
+    name: "Pizza Paradise",
+    cuisine: "Italian, Pizza",
     city: "Bandra, Mumbai",
-    rating: 4.9,
-    reviews: "2.8k",
-    price: "₹₹₹",
-    wait: "18 min",
-    tables: 6,
+    rating: 4.8,
+    price: "Rs 299 for one",
+    delivery: "25-30 min",
+    dishes: 48,
     image:
-      "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85",
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1100&q=85",
     accent: "from-orange-500 to-rose-500",
-    tags: ["Fine dining", "Rooftop", "Vegan"]
+    tags: ["Pizza", "Fast delivery", "Veg"],
+    signature: "Wood-fired Margherita"
   },
   {
     id: 2,
-    name: "Miso Atelier",
-    cuisine: "Japanese",
-    city: "Indiranagar, Bengaluru",
-    rating: 4.8,
-    reviews: "1.9k",
-    price: "₹₹₹₹",
-    wait: "25 min",
-    tables: 4,
+    name: "Burger House",
+    cuisine: "American, Burgers",
+    city: "Koramangala, Bengaluru",
+    rating: 4.6,
+    price: "Rs 199 for one",
+    delivery: "18-25 min",
+    dishes: 36,
     image:
-      "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?auto=format&fit=crop&w=1100&q=85",
-    accent: "from-cyan-500 to-teal-500",
-    tags: ["Omakase", "Date night", "Premium"]
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85",
+    accent: "from-amber-500 to-red-500",
+    tags: ["Burgers", "Combos", "Fast delivery"],
+    signature: "Double cheese burger"
   },
   {
     id: 3,
-    name: "Olive & Ember",
-    cuisine: "Mediterranean",
+    name: "Curry Kingdom",
+    cuisine: "Indian, North Indian",
     city: "Khan Market, Delhi",
-    rating: 4.7,
-    reviews: "3.1k",
-    price: "₹₹₹",
-    wait: "12 min",
-    tables: 9,
+    rating: 4.9,
+    price: "Rs 249 for one",
+    delivery: "30-40 min",
+    dishes: 64,
     image:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85",
+      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1100&q=85",
     accent: "from-emerald-500 to-lime-500",
-    tags: ["Terrace", "Wine bar", "Family"]
+    tags: ["Indian", "Family meals", "Veg"],
+    signature: "Paneer tikka masala"
   },
   {
     id: 4,
-    name: "Noir Hearth",
-    cuisine: "Continental",
+    name: "Sushi World",
+    cuisine: "Japanese, Sushi",
     city: "Park Street, Kolkata",
-    rating: 4.6,
-    reviews: "1.4k",
-    price: "₹₹",
-    wait: "20 min",
-    tables: 11,
+    rating: 4.7,
+    price: "Rs 349 for one",
+    delivery: "35-45 min",
+    dishes: 28,
     image:
-      "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=85",
-    accent: "from-violet-500 to-fuchsia-500",
-    tags: ["Live music", "Brunch", "Popular"]
+      "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=1100&q=85",
+    accent: "from-cyan-500 to-teal-500",
+    tags: ["Sushi", "Premium", "Healthy"],
+    signature: "California roll box"
   }
 ];
 
-const bookings = [
-  ["Aurum Table", "Tonight, 8:30 PM", "Chef tasting for 2", "Confirmed"],
-  ["Olive & Ember", "Fri, 7:15 PM", "Window table for 4", "Pending"],
-  ["Miso Atelier", "22 Jun, 9:00 PM", "Omakase counter", "Confirmed"]
+const featuredDishes = [
+  ["Paneer Tikka Bowl", "Curry Kingdom", "Rs 329", "4.9"],
+  ["Truffle Cheese Pizza", "Pizza Paradise", "Rs 399", "4.8"],
+  ["Loaded Crunch Burger", "Burger House", "Rs 279", "4.7"]
 ];
 
-const categories = ["All", "Fine dining", "Rooftop", "Date night", "Family"];
+const orders = [
+  ["Pizza Paradise", "Out for delivery", "2 pizzas, garlic bread", "Arrives in 12 min"],
+  ["Curry Kingdom", "Delivered", "Paneer thali, gulab jamun", "Yesterday"],
+  ["Burger House", "Preparing", "Burger combo for 2", "Kitchen live"]
+];
+
+const categories = ["All", "Pizza", "Burgers", "Indian", "Sushi", "Veg"];
 const chart = [58, 76, 64, 91, 84, 112, 128];
 
 const fadeUp = {
@@ -128,13 +136,13 @@ export default function Home() {
   }, [darkMode]);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 900);
+    const timer = window.setTimeout(() => setLoading(false), 750);
     return () => window.clearTimeout(timer);
   }, []);
 
   const filteredRestaurants = useMemo(() => {
     return restaurants.filter((restaurant) => {
-      const matchesQuery = `${restaurant.name} ${restaurant.cuisine} ${restaurant.city}`
+      const matchesQuery = `${restaurant.name} ${restaurant.cuisine} ${restaurant.city} ${restaurant.signature}`
         .toLowerCase()
         .includes(query.toLowerCase());
       const matchesCategory =
@@ -153,8 +161,8 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden text-slate-950 transition-colors duration-500 dark:text-white">
       <Navbar darkMode={darkMode} onThemeToggle={() => setDarkMode((value) => !value)} />
 
-      <section className="relative px-4 pb-16 pt-24 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.03fr_0.97fr]">
+      <section className="relative px-4 pb-14 pt-24 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.98fr_1.02fr]">
           <motion.div
             initial={false}
             animate="show"
@@ -164,14 +172,15 @@ export default function Home() {
           >
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200/70 bg-white/70 px-4 py-2 text-sm font-semibold text-orange-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/10 dark:text-orange-200">
               <Sparkles size={16} />
-              Premium booking intelligence for modern diners
+              Premium food ordering, delivered fast
             </div>
             <h1 className="font-display text-5xl font-extrabold leading-[1.02] tracking-normal text-balance sm:text-6xl lg:text-7xl">
-              Reserve unforgettable tables before the city catches on.
+              Order food online from the best restaurants near you.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-              TasteTrack blends curated restaurant discovery, instant table booking,
-              diner CRM, live operations, and analytics in one investor-ready platform.
+              TasteTrack is a modern food delivery experience with restaurant
+              discovery, menu browsing, smart search, favorites, cart checkout,
+              live order tracking, and admin analytics.
             </p>
 
             <div className="glass mt-8 max-w-2xl rounded-[2rem] p-3">
@@ -181,7 +190,7 @@ export default function Home() {
                   <input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search restaurants, cuisines, locations"
+                    placeholder="Search pizza, biryani, burger, restaurant"
                     className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-slate-400"
                   />
                 </label>
@@ -189,17 +198,18 @@ export default function Home() {
                   <SlidersHorizontal size={18} />
                   Filters
                 </button>
-                <button className="premium-gradient min-h-14 rounded-3xl px-6 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5">
-                  Find a table
+                <button className="premium-gradient flex min-h-14 items-center justify-center gap-2 rounded-3xl px-6 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5">
+                  <ShoppingBag size={18} />
+                  Order now
                 </button>
               </div>
             </div>
 
             <div className="mt-8 grid max-w-2xl grid-cols-3 gap-3">
               {[
-                ["42k+", "monthly diners"],
-                ["18 min", "avg. booking"],
-                ["4.8/5", "guest score"]
+                ["8k+", "orders today"],
+                ["22 min", "avg delivery"],
+                ["4.8/5", "food rating"]
               ].map(([value, label]) => (
                 <div key={label} className="glass rounded-3xl p-4">
                   <div className="font-display text-2xl font-bold">{value}</div>
@@ -220,27 +230,27 @@ export default function Home() {
             <div className="glass relative overflow-hidden rounded-[2.2rem] p-3">
               <img
                 src="https://images.unsplash.com/photo-1543353071-10c8ba85a904?auto=format&fit=crop&w=1300&q=90"
-                alt="Premium food spread"
+                alt="Fresh food delivery spread"
                 className="h-[34rem] w-full rounded-[1.7rem] object-cover"
               />
               <div className="absolute inset-x-7 bottom-7 rounded-[1.7rem] bg-slate-950/72 p-5 text-white backdrop-blur-xl">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-sm font-semibold text-orange-200">
-                      Recommended tonight
+                      Trending meal tonight
                     </p>
                     <h2 className="mt-1 font-display text-2xl font-bold">
-                      Aurum Table, Bandra
+                      Paneer Tikka Bowl
                     </h2>
                   </div>
                   <div className="rounded-2xl bg-white/15 px-3 py-2 text-sm font-bold">
-                    4.9 ★
+                    Rs 329
                   </div>
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-2 text-sm">
-                  <span className="rounded-2xl bg-white/12 px-3 py-2">6 tables</span>
-                  <span className="rounded-2xl bg-white/12 px-3 py-2">18 min</span>
-                  <span className="rounded-2xl bg-white/12 px-3 py-2">Rooftop</span>
+                  <span className="rounded-2xl bg-white/12 px-3 py-2">30 min</span>
+                  <span className="rounded-2xl bg-white/12 px-3 py-2">4.9 star</span>
+                  <span className="rounded-2xl bg-white/12 px-3 py-2">Hot deal</span>
                 </div>
               </div>
             </div>
@@ -251,9 +261,9 @@ export default function Home() {
       <section id="restaurants" className="px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
-            eyebrow="Marketplace"
-            title="Curated restaurants with live availability"
-            action="View all venues"
+            eyebrow="Food delivery"
+            title="Popular restaurants ready for online orders"
+            action="View all menus"
           />
           <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
             {categories.map((category) => (
@@ -287,6 +297,39 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="menu" className="px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeader
+            eyebrow="Menu picks"
+            title="Best-selling dishes customers keep adding to cart"
+            action="Open cart"
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {featuredDishes.map(([dish, restaurant, price, rating]) => (
+              <div key={dish} className="glass rounded-[1.75rem] p-5">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/12 text-orange-500">
+                  <ShoppingBag size={22} />
+                </div>
+                <h3 className="font-display text-xl font-bold">{dish}</h3>
+                <p className="mt-2 text-sm text-slate-500 dark:text-slate-300">
+                  {restaurant}
+                </p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="font-display text-2xl font-bold">{price}</span>
+                  <span className="flex items-center gap-1 rounded-2xl bg-emerald-500/12 px-3 py-2 text-sm font-extrabold text-emerald-600 dark:text-emerald-300">
+                    <Star size={15} className="fill-current" />
+                    {rating}
+                  </span>
+                </div>
+                <button className="premium-gradient mt-5 w-full rounded-2xl px-5 py-3 text-sm font-extrabold text-white shadow-glow">
+                  Add to cart
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="dashboard" className="px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[0.95fr_1.05fr]">
           <UserDashboard favoriteCount={favorites.length} />
@@ -297,25 +340,25 @@ export default function Home() {
       <section id="map" className="px-4 py-12 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <SectionHeader
-            eyebrow="Locations"
-            title="Google Maps powered restaurant discovery"
-            action="Open live map"
+            eyebrow="Delivery map"
+            title="Restaurants and delivery zones near your location"
+            action="Track rider"
           />
           <div className="grid gap-5 lg:grid-cols-[0.72fr_0.28fr]">
             <div className="glass overflow-hidden rounded-[2rem] p-3">
               <iframe
-                title="TasteTrack restaurant map"
+                title="TasteTrack delivery map"
                 src="https://www.google.com/maps?q=restaurants%20Mumbai%20India&output=embed"
                 className="h-[25rem] w-full rounded-[1.5rem] border-0"
                 loading="lazy"
               />
             </div>
             <div className="glass rounded-[2rem] p-6">
-              <MapPin className="mb-5 text-orange-500" size={28} />
-              <h3 className="font-display text-2xl font-bold">Live area intelligence</h3>
+              <Truck className="mb-5 text-orange-500" size={28} />
+              <h3 className="font-display text-2xl font-bold">Live delivery tracking</h3>
               <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                Surface high-conversion neighborhoods, cuisine clusters, arrival
-                windows, and venue density for customers and admins.
+                Show active kitchens, delivery partners, estimated arrival time,
+                and neighborhood demand from one polished operations view.
               </p>
               <div className="mt-6 space-y-3">
                 {["Bandra West", "Indiranagar", "Khan Market"].map((area, index) => (
@@ -325,7 +368,7 @@ export default function Home() {
                   >
                     <span className="font-bold">{area}</span>
                     <span className="text-sm text-slate-500 dark:text-slate-300">
-                      {18 - index * 3} venues
+                      {42 - index * 8} live orders
                     </span>
                   </div>
                 ))}
@@ -352,19 +395,20 @@ function Navbar({
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#" className="flex items-center gap-3">
           <span className="premium-gradient grid h-11 w-11 place-items-center rounded-2xl text-white shadow-glow">
-            <Command size={22} />
+            <ShoppingBag size={22} />
           </span>
           <span>
             <span className="block font-display text-xl font-extrabold">TasteTrack</span>
             <span className="block text-xs font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
-              Reserve OS
+              Food Order Online
             </span>
           </span>
         </a>
         <div className="hidden items-center gap-7 text-sm font-bold text-slate-600 dark:text-slate-300 md:flex">
           <a href="#restaurants" className="hover:text-orange-500">Restaurants</a>
-          <a href="#dashboard" className="hover:text-orange-500">Dashboard</a>
-          <a href="#map" className="hover:text-orange-500">Map</a>
+          <a href="#menu" className="hover:text-orange-500">Menu</a>
+          <a href="#dashboard" className="hover:text-orange-500">Orders</a>
+          <a href="#map" className="hover:text-orange-500">Delivery</a>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -375,10 +419,10 @@ function Navbar({
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <a
-            href="#restaurants"
+            href="#menu"
             className="premium-gradient hidden rounded-2xl px-5 py-3 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5 sm:inline-flex"
           >
-            Book now
+            Order food
           </a>
         </div>
       </nav>
@@ -455,7 +499,7 @@ function RestaurantCard({
           <div>
             <h3 className="font-display text-xl font-bold">{restaurant.name}</h3>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-300">
-              {restaurant.cuisine} · {restaurant.city}
+              {restaurant.cuisine} | {restaurant.city}
             </p>
           </div>
           <div className="flex items-center gap-1 rounded-2xl bg-emerald-500/12 px-3 py-2 text-sm font-extrabold text-emerald-600 dark:text-emerald-300">
@@ -463,20 +507,23 @@ function RestaurantCard({
             {restaurant.rating}
           </div>
         </div>
+        <p className="mt-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          Signature: {restaurant.signature}
+        </p>
         <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-bold text-slate-500 dark:text-slate-300">
           <span className="rounded-2xl bg-white/62 px-2 py-3 dark:bg-white/10">
-            {restaurant.wait}
+            {restaurant.delivery}
           </span>
           <span className="rounded-2xl bg-white/62 px-2 py-3 dark:bg-white/10">
             {restaurant.price}
           </span>
           <span className="rounded-2xl bg-white/62 px-2 py-3 dark:bg-white/10">
-            {restaurant.tables} tables
+            {restaurant.dishes} dishes
           </span>
         </div>
         <button className="premium-gradient mt-5 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold text-white shadow-glow transition hover:-translate-y-0.5">
-          Reserve table
-          <CalendarCheck size={17} />
+          View menu
+          <ShoppingBag size={17} />
         </button>
       </div>
     </motion.article>
@@ -516,34 +563,34 @@ function UserDashboard({ favoriteCount }: { favoriteCount: number }) {
           <p className="text-sm font-extrabold uppercase tracking-[0.22em] text-orange-500">
             User dashboard
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold">Your dining command center</h2>
+          <h2 className="mt-2 font-display text-3xl font-bold">Your food order center</h2>
         </div>
         <LayoutDashboard className="text-orange-500" size={30} />
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Metric icon={<CalendarCheck size={18} />} label="Bookings" value="12" />
+        <Metric icon={<PackageCheck size={18} />} label="Orders" value="12" />
         <Metric icon={<Heart size={18} />} label="Favorites" value={`${favoriteCount}`} />
-        <Metric icon={<WalletCards size={18} />} label="Saved" value="₹8.4k" />
+        <Metric icon={<WalletCards size={18} />} label="Saved" value="Rs 840" />
       </div>
 
       <div className="mt-7">
-        <h3 className="font-display text-xl font-bold">Booking history</h3>
+        <h3 className="font-display text-xl font-bold">Order history</h3>
         <div className="mt-4 space-y-3">
-          {bookings.map(([name, time, detail, status]) => (
+          {orders.map(([name, status, detail, eta]) => (
             <div
-              key={`${name}-${time}`}
+              key={`${name}-${status}`}
               className="flex flex-col justify-between gap-3 rounded-3xl bg-white/58 p-4 dark:bg-white/10 sm:flex-row sm:items-center"
             >
               <div>
                 <p className="font-bold">{name}</p>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-300">
-                  {time} · {detail}
+                  {detail} | {eta}
                 </p>
               </div>
               <span
                 className={`w-fit rounded-full px-3 py-1 text-xs font-extrabold ${
-                  status === "Confirmed"
+                  status === "Delivered"
                     ? "bg-emerald-500/14 text-emerald-600 dark:text-emerald-300"
                     : "bg-amber-500/14 text-amber-600 dark:text-amber-300"
                 }`}
@@ -571,22 +618,22 @@ function AdminDashboard() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-extrabold uppercase tracking-[0.22em] text-teal-500">
-            Admin analytics
+            Admin dashboard
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold">Revenue, capacity, and demand</h2>
+          <h2 className="mt-2 font-display text-3xl font-bold">Orders, kitchens, and delivery growth</h2>
         </div>
         <BarChart3 className="text-teal-500" size={30} />
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <Metric icon={<TrendingUp size={18} />} label="Revenue" value="₹18.2L" />
-        <Metric icon={<UsersRound size={18} />} label="Guests" value="9,842" />
-        <Metric icon={<ShieldCheck size={18} />} label="Fill rate" value="87%" />
+        <Metric icon={<TrendingUp size={18} />} label="Revenue" value="Rs 18.2L" />
+        <Metric icon={<UsersRound size={18} />} label="Customers" value="9,842" />
+        <Metric icon={<ShieldCheck size={18} />} label="On-time" value="94%" />
       </div>
 
       <div className="mt-7 rounded-[1.5rem] bg-white/58 p-4 dark:bg-white/10">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="font-display text-xl font-bold">Weekly booking volume</h3>
+          <h3 className="font-display text-xl font-bold">Weekly online order volume</h3>
           <span className="rounded-full bg-emerald-500/14 px-3 py-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-300">
             +24.8%
           </span>
@@ -648,24 +695,24 @@ function Footer() {
               <span className="font-display text-xl font-extrabold">TasteTrack</span>
             </div>
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-600 dark:text-slate-300">
-              Premium restaurant booking software for diners, operators, and teams
-              building the next generation of food discovery.
+              A premium food order online platform for browsing restaurants,
+              adding dishes to cart, tracking delivery, and managing food orders.
             </p>
           </div>
           <div>
-            <h3 className="font-display font-bold">Product</h3>
+            <h3 className="font-display font-bold">Food ordering</h3>
             <div className="mt-4 space-y-3 text-sm font-semibold text-slate-500 dark:text-slate-300">
-              <p>Reservations</p>
-              <p>Analytics</p>
-              <p>Guest CRM</p>
+              <p>Restaurants</p>
+              <p>Menus</p>
+              <p>Cart checkout</p>
             </div>
           </div>
           <div>
-            <h3 className="font-display font-bold">Operations</h3>
+            <h3 className="font-display font-bold">Delivery</h3>
             <div className="mt-4 space-y-3 text-sm font-semibold text-slate-500 dark:text-slate-300">
-              <p className="flex items-center gap-2"><Clock3 size={15} /> 24/7 booking desk</p>
-              <p className="flex items-center gap-2"><MapPin size={15} /> Multi-city coverage</p>
-              <p className="flex items-center gap-2"><Sparkles size={15} /> VIP experiences</p>
+              <p className="flex items-center gap-2"><Clock3 size={15} /> 24/7 online orders</p>
+              <p className="flex items-center gap-2"><Truck size={15} /> Live rider tracking</p>
+              <p className="flex items-center gap-2"><Sparkles size={15} /> Fresh food deals</p>
             </div>
           </div>
         </div>
